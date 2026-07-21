@@ -70,7 +70,6 @@ asynchronously via `BeginOutputReadLine` / `BeginErrorReadLine`.
 ### Running the server
 
 ```bash
-cd server
 python3 server.py --port 8443
 ```
 
@@ -78,7 +77,7 @@ Options:
 ```
   --host   Bind address (default: 0.0.0.0)
   --port   Listen port  (default: 8443)
-  --script Path to agent.ps1 (default: ../agent/agent.ps1)
+  --script Path to agent script (default: ./script.ps1)
 ```
 
 On startup, the server prints the ClickFix deployment command:
@@ -94,8 +93,8 @@ On startup, the server prints the ClickFix deployment command:
 | `agents` | List all registered agents |
 | `use <id>` | Select an agent |
 | `exec <command>` | Execute a shell command on the agent (persistent shell) |
-| `download <agent_path> [save_as]` | Pull a file FROM the agent to the server's current working directory |
-| `upload <server_file> [agent_dest]` | Push a file TO the agent from the server |
+| `download <agent_path> [save_as]` | Pull a file FROM the agent to the server's current working directory. Quote paths that contain spaces. |
+| `upload <server_file> [agent_dest]` | Push a file TO the agent from the server. Quote paths that contain spaces. |
 | `results` | View task results from the selected agent |
 | `back` | Deselect current agent |
 | `exit` | Shut down the server |
